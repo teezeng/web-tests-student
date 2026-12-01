@@ -67,6 +67,24 @@ npm run report
 
 Все пять TODO относятся к одному тесту. Локаторы найдите самостоятельно в DevTools. Подробности и критерии готовности — в [задании первой практики](docs/01-first-test.md).
 
+## Практика по архитектуре
+
+Тест из первой практики перенесён в `tests/practice/login.spec.js` и переписан на Page Object. Добавлен тест входа через API.
+
+- `pages/` — Page Object: BasePage, MainPage, LoginPopupPage, ProfilePage
+- `helpers/auth.js` — вход через API и запись сессии в localStorage
+- `fixtures/auth.fixture.js` — фикстура `authedPage`
+- `configs/environment.js` — `baseURL` и `loadCredentials()`
+- `tests/practice/login.spec.js` — тесты «Пустая форма» и «Вход через API»
+
+```bash
+npm test -- tests/practice
+npm test -- tests/practice -g 'пустая форма'
+npm test -- tests/practice -g 'вход через api'
+npm test -- tests/practice --repeat-each=3
+npm run report
+```
+
 ## Сохранение работы
 
 После выполнения задания проверьте состав изменений, создайте коммит и отправьте его в свой форк:
