@@ -85,6 +85,24 @@ npm test -- tests/practice --repeat-each=3
 npm run report
 ```
 
+## Лабораторная работа
+
+Настройка: `npm ci`, `npx playwright install chromium`, затем скопируйте `.env.example` в `.env` и укажите почту и пароль учебного пользователя. Запускайте тесты из корня проекта.
+
+```bash
+# Один тест по имени
+npx playwright test tests/create -g 'Пустая форма'
+
+# 10 тестов лабораторной, 3 прогона каждого
+npx playwright test tests/create tests/favorites --repeat-each=3
+
+# Весь проект
+npx playwright test
+
+# Отчет
+npx playwright show-report
+```
+
 ## Сохранение работы
 
 После выполнения задания проверьте состав изменений, создайте коммит и отправьте его в свой форк:
