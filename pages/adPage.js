@@ -7,6 +7,12 @@ export class AdPage extends BasePage {
     this.description = page.locator('[data-marker="ad-description"]');
     this.price = page.locator('[data-marker="ad-price"]');
     this.quantity = page.locator('[data-marker="ad-quantity"]');
+    this.editButton = page.locator('[data-marker="ad-actions-edit-button"]');
+    this.deleteButton = page.locator('[data-marker="ad-actions-delete-button"]');
+  }
+
+  async open(id) {
+    await this.page.goto(`/advertisements/${id}`);
   }
 
   photo(title) {
