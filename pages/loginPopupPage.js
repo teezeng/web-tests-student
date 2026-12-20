@@ -8,6 +8,7 @@ export class LoginPopupPage extends BasePage {
     this.passwordError = page.locator('[data-marker="password-error"]');
 
     this.registrationLink = page.getByRole('link', { name: 'Регистрация' });
+    this.heading = page.getByRole('heading', { name: 'Вход в аккаунт' });
   }
 
   async submit() {

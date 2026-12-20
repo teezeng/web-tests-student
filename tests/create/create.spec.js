@@ -4,6 +4,7 @@ import { MainPage } from '../../pages/mainPage.js';
 import { MyAdsPage } from '../../pages/myAdsPage.js';
 import { CatalogPage } from '../../pages/catalogPage.js';
 import { AdPage } from '../../pages/adPage.js';
+import { LoginPopupPage } from '../../pages/loginPopupPage.js';
 import { PHOTO_PATH, uniqueTitle } from '../../helpers/data.js';
 import { collectCreateRequests, isCreateAdRequest } from '../../helpers/network.js';
 
@@ -75,7 +76,7 @@ test.describe('Создание объявления', () => {
       title: uniqueTitle('Price'),
       description: 'Описание для теста цены',
       price: 1000001,
-      quantity: 1,
+      quantity: 3,
       photo: PHOTO_PATH,
     };
     const createAdPage = new CreateAdPage(page);
@@ -91,6 +92,7 @@ test.describe('Создание объявления', () => {
     await expect(createAdPage.titleInput).toHaveValue(ad.title);
     await expect(createAdPage.descriptionInput).toHaveValue(ad.description);
     await expect(createAdPage.priceInput).toHaveValue(/^1\s?000\s?001$/);
+    await expect(createAdPage.quantityInput).toHaveValue(String(ad.quantity)); 
     expect(createRequests, 'Запрос создания не должен отправляться').toHaveLength(0);
   });
 
@@ -117,16 +119,21 @@ test.describe('Создание объявления', () => {
     await expect(createAdPage.quantityError).toBeVisible();
     await expect(createAdPage.titleInput).toHaveValue(ad.title);
     await expect(createAdPage.descriptionInput).toHaveValue(ad.description);
+    await expect(createAdPage.priceInput).toHaveValue(/^1\s?234$/);
     await expect(createAdPage.quantityInput).toHaveValue('101');
     expect(createRequests, 'Запрос создания не должен отправляться').toHaveLength(0);
   });
 
   test('Гость: /advertisements/create переводит на вход', async ({ page }) => {
+    // Arrange
+    const createAdPage = new CreateAdPage(page);
+    const login = new LoginPopupPage(page);
+
     // Act
-    await page.goto('/advertisements/create');
+    await createAdPage.open();
 
     // Assert
     await expect(page).toHaveURL(/\/auth\/login/);
-    await expect(page.getByRole('heading', { name: 'Вход в аккаунт' })).toBeVisible();
+    await expect(login.heading).toBeVisible();
   });
 });
